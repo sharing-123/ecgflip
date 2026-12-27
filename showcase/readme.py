@@ -18,8 +18,9 @@ half = lambda name, alt, words: f'<td width="50%"><a href="{SITE}"><img src="ass
 plate = lambda name, alt: f'<picture>\n  <source media="(prefers-color-scheme: light)" srcset="assets/{name}-light.svg">\n  <img src="assets/{name}-dark.svg" width="100%" alt="{alt}">\n</picture>'
 wave = ""
 if W:
-    k, z = W["share_dmax_below_0.1mV_lost"], W["share_dmax_below_0.1mV_none"]
-    wave = f'\n\nWe also measured the ST segment in the waveforms of {W["measurable"]:,} pairs. In {pc(k)} of the lost statements no lead had moved by a full small square, against {pc(z)} in patients who never had such a statement.'
+    share = lambda group: f'{100 - round(100 * W["share_dmax_below_0.1mV_" + group]["p"])}%'
+    kept, lost = (f"{v:.2f} mV" for v in W["S4_first_ST_kept_vs_lost"]["median"])
+    wave = f'\n\nWe also measured the ST segment in the waveforms of {W["measurable"]:,} pairs. In {share("lost")} of the lost statements at least one lead had moved by a full small square or more, against {share("kept")} when the statement stayed and {share("none")} in patients who never had one. Lost statements had also started lower, at {lost} against {kept}. So the machine was often reacting to a trace that really had changed, and we cannot tell whether the electrodes or the heart had moved.'
 badges = "\n".join([badge("Walk_it", "in_3D", "ff5f7d", "Open the 3D zoom", SITE), badge("Open_in", "Colab", "e8a98f", "Open the notebook in Colab", COLAB, "&logo=googlecolab&logoColor=e8a98f"),
                     badge("Protocol", "OSF", "f6ebdd", "The registered protocol", "https://osf.io/dhv39"), badge("Python", "3.11+", "8c4a52", "Python 3.11 or newer", "pyproject.toml"), badge("Licence", "MIT", "8c4a52", "MIT licence", "LICENSE")])
 cite_doi = f" https://doi.org/{DOI}" if DOI else ""
@@ -55,7 +56,7 @@ In {p["n"]} patients of a Boston hospital the first ECG named an acute infarct a
 
 {plate("forest", "Share of patients who lost the statement, for all patients, for cleaner pairs and for longer gaps")}
 
-Cleaner recordings did better, though a third of the statements disappeared even when nothing else on the trace had changed. The length of the wait made little difference during the first half hour.{wave}
+Cleaner recordings did better, though a third of the statements disappeared even when axis, rate and QRS width had not changed. The length of the wait made little difference during the first half hour.{wave}
 
 <table><tr>
 {half("fate", "Four glass jars filling with beads, one per patient", f"What the second ECG said instead. In {pc(f['none'])} of patients it mentioned neither infarction nor ischaemia.")}
@@ -75,7 +76,7 @@ Cleaner recordings did better, though a third of the statements disappeared even
 {row("Right bundle branch block", L["rbbb"])}
 {row("Left bundle branch block", L["lbbb"])}
 
-Two results were weaker than we had hoped. A model that saw only the first ECG could barely tell which statements would last (AUC {E["model"]["auc"]:.2f}). And a smaller pilot, on which all the rules were built, had shown a loss of 39.5%, so expect the figure to differ between places.
+Two results were weaker than we had hoped. A model built on what the machine printed on the first ECG could barely tell which statements would last (AUC {E["model"]["auc"]:.2f}). And a smaller pilot, on which all the rules were built, had shown a loss of 39.5%, so expect the figure to differ between places.
 
 ## Why a sentence can flip
 

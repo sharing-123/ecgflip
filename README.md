@@ -39,7 +39,9 @@ In 536 patients of a Boston hospital the first ECG named an acute infarct and an
   <img src="assets/forest-dark.svg" width="100%" alt="Share of patients who lost the statement, for all patients, for cleaner pairs and for longer gaps">
 </picture>
 
-Cleaner recordings did better, though a third of the statements disappeared even when nothing else on the trace had changed. The length of the wait made little difference during the first half hour.
+Cleaner recordings did better, though a third of the statements disappeared even when axis, rate and QRS width had not changed. The length of the wait made little difference during the first half hour.
+
+We also measured the ST segment in the waveforms of 1,124 pairs. In 57% of the lost statements at least one lead had moved by a full small square or more, against 32% when the statement stayed and 10% in patients who never had one. Lost statements had also started lower, at 0.15 mV against 0.23 mV. So the machine was often reacting to a trace that really had changed, and we cannot tell whether the electrodes or the heart had moved.
 
 <table><tr>
 <td width="50%"><a href="https://sharing-123.github.io/ecgflip/"><img src="assets/fate.webp" width="100%" alt="Four glass jars filling with beads, one per patient"></a><br><sub>What the second ECG said instead. In 22% of patients it mentioned neither infarction nor ischaemia.</sub></td>
@@ -59,7 +61,7 @@ Cleaner recordings did better, though a third of the statements disappeared even
 | Right bundle branch block | 171 of 810 | 21.1% (18.3 to 23.9) |
 | Left bundle branch block | 61 of 293 | 20.8% (16.4 to 25.6) |
 
-Two results were weaker than we had hoped. A model that saw only the first ECG could barely tell which statements would last (AUC 0.56). And a smaller pilot, on which all the rules were built, had shown a loss of 39.5%, so expect the figure to differ between places.
+Two results were weaker than we had hoped. A model built on what the machine printed on the first ECG could barely tell which statements would last (AUC 0.56). And a smaller pilot, on which all the rules were built, had shown a loss of 39.5%, so expect the figure to differ between places.
 
 ## Why a sentence can flip
 
