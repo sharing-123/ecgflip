@@ -8,6 +8,7 @@
   <a href="https://sharing-123.github.io/ecgflip/"><img src="https://img.shields.io/badge/Walk_it-in_3D-ff5f7d?style=for-the-badge&labelColor=14060b" alt="Open the 3D zoom"></a>
   <a href="https://colab.research.google.com/github/sharing-123/ecgflip/blob/main/ecgflip.ipynb"><img src="https://img.shields.io/badge/Open_in-Colab-e8a98f?style=for-the-badge&labelColor=14060b&logo=googlecolab&logoColor=e8a98f" alt="Open the notebook in Colab"></a>
   <a href="https://osf.io/dhv39"><img src="https://img.shields.io/badge/Protocol-OSF-f6ebdd?style=for-the-badge&labelColor=14060b" alt="The registered protocol"></a>
+  <a href="https://doi.org/10.5281/zenodo.25680488"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25680488-e8a98f?style=for-the-badge&labelColor=14060b" alt="The archived release on Zenodo"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11+-8c4a52?style=for-the-badge&labelColor=14060b" alt="Python 3.11 or newer"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licence-MIT-8c4a52?style=for-the-badge&labelColor=14060b" alt="MIT licence"></a>
 </p>
@@ -123,6 +124,6 @@ pytest
 
 ## Cite
 
-Rafi MA. *ecgflip: ECG machine statements that vanish on the next recording.* Version 0.1.0, 2026. GitHub turns [CITATION.cff](CITATION.cff) into other formats.
+Rafi MA. *ecgflip: ECG machine statements that vanish on the next recording.* Version 0.1.0, 2026. https://doi.org/10.5281/zenodo.25680488 GitHub turns [CITATION.cff](CITATION.cff) into other formats.
 
 The ECGs are from [MIMIC-IV-ECG](https://doi.org/10.13026/4nqg-sb35) by Gow and colleagues, under the Open Database License. The files in [`results`](results) derive from it and carry the same licence. The body and the heart come from the [HuBMAP Human Reference Atlas](https://humanatlas.io/3d-reference-library), CC BY 4.0, recoloured. The code is under the [MIT licence](LICENSE).

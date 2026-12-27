@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 E = json.loads((ROOT / "docs/evidence.json").read_text(encoding="utf-8"))
-DOI = os.environ.get("ZENODO_DOI", "")
+DOI = os.environ.get("ZENODO_DOI", "10.5281/zenodo.25680488")
 n, p, s, g, f, L, W = E["n"], E["primary"], E["sens"], E["longer"], E["fate"], E["labels"], E["wave"]
 pc = lambda e: f'{100 * e["p"]:.0f}%'
 ci = lambda e: f'{100 * e["p"]:.1f}% ({100 * e["lo"]:.1f} to {100 * e["hi"]:.1f})'
@@ -22,7 +22,7 @@ if W:
     kept, lost = (f"{v:.2f} mV" for v in W["S4_first_ST_kept_vs_lost"]["median"])
     wave = f'\n\nWe also measured the ST segment in the waveforms of {W["measurable"]:,} pairs. In {share("lost")} of the lost statements at least one lead had moved by a full small square or more, against {share("kept")} when the statement stayed and {share("none")} in patients who never had one. Lost statements had also started lower, at {lost} against {kept}. So the machine was often reacting to a trace that really had changed, and we cannot tell whether the electrodes or the heart had moved.'
 badges = "\n".join([badge("Walk_it", "in_3D", "ff5f7d", "Open the 3D zoom", SITE), badge("Open_in", "Colab", "e8a98f", "Open the notebook in Colab", COLAB, "&logo=googlecolab&logoColor=e8a98f"),
-                    badge("Protocol", "OSF", "f6ebdd", "The registered protocol", "https://osf.io/dhv39"), badge("Python", "3.11+", "8c4a52", "Python 3.11 or newer", "pyproject.toml"), badge("Licence", "MIT", "8c4a52", "MIT licence", "LICENSE")])
+                    badge("Protocol", "OSF", "f6ebdd", "The registered protocol", "https://osf.io/dhv39"), badge("DOI", DOI.replace("/", "%2F"), "e8a98f", "The archived release on Zenodo", f"https://doi.org/{DOI}"), badge("Python", "3.11+", "8c4a52", "Python 3.11 or newer", "pyproject.toml"), badge("Licence", "MIT", "8c4a52", "MIT licence", "LICENSE")])
 cite_doi = f" https://doi.org/{DOI}" if DOI else ""
 
 text = f'''<p align="center"><a href="{SITE}"><img src="assets/banner.webp" width="100%" alt="ecgflip, a heart in a glass sphere between a field of garnets and two engraved sheets of glass"></a></p>

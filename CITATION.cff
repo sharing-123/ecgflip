@@ -12,7 +12,11 @@ license: MIT
 version: 0.1.0
 date-released: 2026-12-27
 keywords: [electrocardiography, reliability, test-retest, myocardial infarction, emergency medicine, open data]
+doi: 10.5281/zenodo.25680488
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25680487
+    description: All versions
   - type: url
     value: https://osf.io/dhv39
     description: Registered protocol
