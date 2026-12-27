@@ -100,7 +100,7 @@ shares([("All patients", E["primary"], RUBY), ("No quality remark", s["clean"], 
 shares([("Still an acute infarct", f["kept"], RUBY), ("Injury or recent infarct", f["injury_or_recent"], ROSE), ("Older infarct or ischaemia", f["other_ischaemia_or_infarct"], ROSE), ("None of these", f["none"], IVORY)], "What the second ECG said", "patients, %")"""),
     md(f"""## 6. Other statements
 
-{clip("others", "Six glass columns filled to the share of patients who lost each statement")}"""),
+{clip("others", "Seven glass columns filled to the share of patients who lost each statement")}"""),
     code("""names = {"af": "Atrial fibrillation", "lbbb": "Left bundle branch block", "rbbb": "Right bundle branch block", "longqt": "Prolonged QT", "oldmi": "Old infarct", "lvh": "Left ventricular hypertrophy"}
 rows = [("Acute infarct", E["primary"], RUBY)] + [(v, E["labels"][k], ROSE) for k, v in names.items()]
 shares(sorted(rows, key=lambda r: -r[1]["p"]), "Every kind of line can vanish", "patients who lost the statement, %")"""),
