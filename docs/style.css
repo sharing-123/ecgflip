@@ -1,0 +1,54 @@
+@font-face { font-family: Cormorant; font-style: normal; font-weight: 500; font-display: swap; src: url(vendor/fonts/cormorant-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: Cormorant; font-style: normal; font-weight: 600; font-display: swap; src: url(vendor/fonts/cormorant-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Cormorant; font-style: italic; font-weight: 500; font-display: swap; src: url(vendor/fonts/cormorant-latin-500-italic.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(vendor/fonts/instrument-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url(vendor/fonts/instrument-sans-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url(vendor/fonts/instrument-sans-latin-600-normal.woff2) format("woff2"); }
+:root { --ink: #14060b; --pearl: #f6ebdd; --muted: #c9a9a6; --gold: #e8a98f; --ruby: #ff5f7d; --sapphire: #f6ebdd; }
+* { box-sizing: border-box; }
+html { background: var(--ink); color: var(--pearl); font: 400 17px/1.55 "Instrument Sans", sans-serif; }
+body { margin: 0; overflow-x: clip; }
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+header { position: fixed; left: 64px; top: 40px; z-index: 3; }
+header a { font: 500 27px "Cormorant", serif; color: var(--pearl); text-decoration: none; }
+em { font-style: italic; color: var(--gold); }
+#panel { position: fixed; top: 0; bottom: 0; width: 42vw; display: flex; flex-direction: column; justify-content: center; z-index: 2; pointer-events: none; }
+#panel.left { left: 64px; } #panel.right { right: 66px; width: 39vw; }
+h2 { font: 500 clamp(32px, 4.15vw, 74px)/1.0 "Cormorant", serif; letter-spacing: -0.012em; margin: 0 0 20px; text-wrap: balance; }
+#panel p { margin: 0 0 18px; color: #ead9d2; max-width: 26em; font-size: clamp(16px, 1.58vw, 25px); line-height: 1.48; }
+#panel code { font: 500 0.86em "IBM Plex Mono", monospace; color: var(--gold); }
+.gold { color: var(--gold); } .ruby { color: var(--ruby); }
+#tags { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+#tags .t { position: absolute; left: 0; top: 0; font: 500 20px "Instrument Sans", sans-serif; white-space: nowrap; text-shadow: 0 0 14px #14060b, 0 0 5px #14060b, 0 0 2px #14060b; }
+#tags .big.ruby { background: none; padding: 0; }
+#tags .big { font: 600 33px "Cormorant", serif; }
+#tags .ruby { color: #ff8fa3; background: #14060bcc; padding: 3px 12px; border-radius: 99px; } #tags .gold { color: #f7c4ad; }
+.plain, body.plain #panel { position: static; width: auto; max-width: 42em; margin: 12vh auto; padding: 0 24px; }
+body.plain #panel section { margin-bottom: 72px; } body.plain #gl, body.plain #scroll { display: none; }
+body.banner header { display: none; }
+body.banner #panel { inset: 0; width: 100%; justify-content: flex-end; align-items: center; text-align: center; padding-bottom: 36px; background: linear-gradient(#14060b00 48%, #14060be0 86%); }
+body.banner h1 { font: 500 124px/0.95 "Cormorant", serif; letter-spacing: -0.025em; margin: 0 0 10px; }
+body.banner #panel p { font-size: 23px; max-width: none; margin: 0; color: #f0dfd7; }
+@media (max-width: 820px) {
+  html { font-size: 16px; } header { left: 28px; top: 26px; } header a { font-size: 23px; }
+  #panel.left, #panel.right { left: 0; right: 0; width: 100%; padding: 0 28px 44px; justify-content: flex-end; background: linear-gradient(#14060b00 46%, #14060bec 66%); }
+  h2 { font-size: 31px; margin-bottom: 14px; } #panel p { margin-bottom: 12px; }
+  #tags .t { font-size: 14px; } #tags .big.ruby { background: none; padding: 0; }
+#tags .big { font-size: 20px; }
+}
+.sapphire { color: var(--sapphire); } #tags .sapphire { color: #f6ebdd; } #tags .small { font-size: 16px; color: var(--muted); }
+#tags .small.gold { color: #e3ab93; font: italic 500 22px Cormorant, serif; }
+#frame { position: fixed; inset: 18px; pointer-events: none; z-index: 4; border: 1px solid #e8a98f2e; }
+#frame::before, #frame::after { content: ""; position: absolute; width: 58px; height: 58px; border: solid var(--gold); }
+#frame::before { left: -1px; top: -1px; border-width: 2px 0 0 2px; } #frame::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+#panel form { pointer-events: auto; margin: 0; }
+#panel input { font: 400 17px "Instrument Sans", sans-serif; color: var(--pearl); background: #2a0d16d9; border: 1px solid #e8a98f80; border-radius: 99px; padding: 12px 22px; width: min(100%, 340px); outline-offset: 3px; }
+#panel input:focus-visible, #rail button:focus-visible { outline: 2px solid var(--gold); } #panel input::placeholder { color: #c39c98; }
+#panel output { display: block; min-height: 30px; margin-top: 12px; } output span, #tip span { margin-left: 10px; white-space: nowrap; } output small, #tip small { color: var(--muted); margin-left: 10px; }
+#tip { position: fixed; left: 0; top: 0; z-index: 5; pointer-events: none; padding: 9px 16px; background: #1c0910f2; border: 1px solid #e8a98f80; border-radius: 10px; font-size: 15px; }
+#rail { position: fixed; right: 30px; top: 50%; transform: translateY(-50%); z-index: 4; display: grid; gap: 4px; }
+#rail button { all: unset; cursor: pointer; display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; padding: 7px 4px; } #rail i { width: 7px; height: 7px; rotate: 45deg; border: 1px solid var(--gold); transition: 0.3s; }
+#rail .on i { background: var(--gold); scale: 1.5; } #rail span { font: italic 500 17px Cormorant, serif; color: var(--gold); opacity: 0; transition: opacity 0.3s; } #rail button:hover span, #rail button:focus-visible span { opacity: 1; }
+footer { position: fixed; left: 64px; bottom: 34px; z-index: 3; font-size: 13px; color: #b08c88; } footer a { color: inherit; }
+footer[hidden], body.banner footer, body.banner #rail { display: none; } body.plain #frame, body.plain footer { position: static; border: 0; } 
+@media (max-width: 820px) { footer { display: none; } #frame { inset: 8px; } #rail { right: 12px; } #rail span { display: none; } #tags .small { font-size: 12px; } #tags .small.gold { font-size: 16px; } #panel input { padding: 9px 18px; font-size: 16px; } }
