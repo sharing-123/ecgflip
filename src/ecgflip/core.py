@@ -7,6 +7,7 @@ import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import datetime
+from functools import cached_property, lru_cache
 
 _ACUTE = re.compile(
     r"consider acute st elevation mi"
@@ -31,6 +32,7 @@ LABELS: dict[str, str] = {
 }
 
 
+@lru_cache(maxsize=65536)  # machines reuse a few thousand sentences
 def grade(statement: str) -> int:
     """3 names an acute infarct, 2 injury or unexplained ST elevation, 1 other ischaemia, 0 none."""
     s = statement.lower().strip()
@@ -41,6 +43,18 @@ def grade(statement: str) -> int:
     return 1 if _OTHER.search(s) else 0
 
 
+@lru_cache(maxsize=65536)
+def _unread(statement: str) -> bool:
+    return bool(_NO_ANALYSIS.search(statement.lower()))
+
+
+@lru_cache(maxsize=65536)
+def _matches(label: str, statement: str) -> bool:
+    if label == "acute-infarct":
+        return grade(statement) == 3
+    return bool(re.search(LABELS.get(label) or label, statement, re.I))
+
+
 @dataclass(frozen=True)
 class Ecg:
     patient: str
@@ -48,16 +62,13 @@ class Ecg:
     statements: tuple[str, ...]
     id: str = ""
 
-    @property
+    @cached_property
     def analysed(self) -> bool:
         """False when the machine printed nothing, or said that it could not read the trace."""
-        return bool(self.statements) and not any(_NO_ANALYSIS.search(s.lower()) for s in self.statements)
+        return bool(self.statements) and not any(map(_unread, self.statements))
 
     def has(self, label: str) -> bool:
-        if label == "acute-infarct":
-            return any(grade(s) == 3 for s in self.statements)
-        rx = re.compile(LABELS.get(label) or label, re.I)
-        return any(rx.search(s) for s in self.statements)
+        return any(_matches(label, s) for s in self.statements)
 
 
 @dataclass(frozen=True)
@@ -91,7 +102,8 @@ def wilson(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, float]:
 def pairs(ecgs: Iterable[Ecg], within: float = 10) -> list[tuple[Ecg, Ecg]]:
     """Consecutive analysed ECGs of one patient, at most ``within`` minutes apart.
 
-    Exact copies (same patient, time and statements) count as one recording.
+    Exact copies (same patient, time and statements) count as one recording. ECGs of the same
+    minute are ordered by ``id``, because the clock cannot order them.
     """
     if not within >= 0:
         raise ValueError("within must be 0 or more minutes")
@@ -99,7 +111,7 @@ def pairs(ecgs: Iterable[Ecg], within: float = 10) -> list[tuple[Ecg, Ecg]]:
     for e in ecgs:
         if e.analysed:
             seen.setdefault((e.patient, e.time, e.statements), e)
-    rows = sorted(seen.values(), key=lambda e: (e.patient, e.time))
+    rows = sorted(seen.values(), key=lambda e: (e.patient, e.time, e.id))
     return [(a, b) for a, b in zip(rows, rows[1:])
             if a.patient == b.patient and (b.time - a.time).total_seconds() <= within * 60]
 

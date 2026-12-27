@@ -102,3 +102,8 @@ def test_bad_input_is_named(csv, capsys):
     csv.write_text("subject_id,ecg_time,report_0\n1,yesterday,x\n", encoding="utf-8")
     with pytest.raises(ValueError, match="line 2"):
         read_csv(str(csv))
+
+
+def test_same_minute_is_ordered_by_id():
+    a, b = Ecg("a", T0, (MI,), "1"), Ecg("a", T0, (OK,), "2")
+    assert persistence([a, b]).lost == persistence([b, a]).lost == 1
