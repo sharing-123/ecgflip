@@ -1,0 +1,3 @@
+// Written by showcase/evidence.py from src/ecgflip/core.py.
+const R = Object.fromEntries(Object.entries({"_ACUTE": "consider acute st elevation mi|(?:consider|possible|probable|probably|possibly|suggests?|^|\\*\\*\\* ?)\\s*acute\\b[a-z/ +]*\\binfarct|\\binfarct(?:ion)?\\b.*\\bacute\\b|\\bacute (?:mi|stemi)\\b|\\bstemi\\b|st elevation mi\\b", "_SUB": "\\binjury\\b|\\brecent\\b|acute ischemia|st elev", "_BENIGN": "repol|normal variant|pericarditis|due to lvh|minimal st|borderline st", "_OTHER": "infarct|ischemi"}).map(([k, v]) => [k, new RegExp(v)]));
+export const grade = text => { const s = text.toLowerCase().trim(); return R._ACUTE.test(s) ? 3 : R._SUB.test(s) && !R._BENIGN.test(s) ? 2 : R._OTHER.test(s) ? 1 : 0; };

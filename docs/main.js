@@ -6,6 +6,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import * as build from './scenes.js';
+import { grade } from './grade.js';
 
 
 const evidence = await fetch('evidence.json').then(r => r.json());
@@ -22,8 +23,8 @@ const CHAPTERS = [
   { id: 'patients', name: 'The answer', seconds: 9, html: `<h2>The statement was gone in <em>${pc(one.p)}</em></h2><p>Each gem is a patient whose first ECG named an acute infarct. The ones that turn to dust had no such line on the next recording. The interval runs from ${pc(one.lo)} to ${pc(one.hi)}.</p>` },
   { id: 'fate', name: 'Its fate', seconds: 9, html: `<h2>${E.fate.none.k * 2 > one.k ? 'Most did not fade, they <em>vanished</em>' : 'Some faded, some <em>vanished</em>'}</h2><p>Some second ECGs still mentioned injury or an older infarct. In ${pc(E.fate.none.p)} of patients nothing about infarction or ischaemia was left.</p>` },
   { id: 'checks', name: 'The checks', seconds: 8, html: `<h2>A steady trace helps, <em>partly</em></h2><p>With no quality remark and with axis, rate and QRS width unchanged, the loss was ${ci(S.stable)}. The pale shelf stands at 25%, the bar we set before opening the data.</p>` },
-  { id: 'minutes', name: 'The clock', seconds: 8, html: `<h2>Waiting <em>longer</em> loses more</h2><p>Inside ten minutes the length of the gap mattered little. After hours, disease and treatment have had time to change the heart itself.</p>` },
-  { id: 'others', name: 'The company', seconds: 8, html: `<h2>Other lines <em>flip</em> too</h2><p>Right bundle branch block, a plain change of shape, was lost in ${pc(L.rbbb.p)}. A lost statement is inconsistent. It was not necessarily wrong, since these data hold no final diagnosis.</p>` },
+  { id: 'minutes', name: 'The clock', seconds: 8, html: `<h2>Waiting <em>longer</em> loses more</h2><p>Up to half an hour the length of the gap mattered little. After hours, disease and treatment have had time to change the heart itself.</p>` },
+  { id: 'others', name: 'The company', seconds: 8, html: `<h2>Other lines <em>flip</em> too</h2><p>Right bundle branch block, a plain change of shape, was lost in ${pc(L.rbbb.p)}. A lost statement is inconsistent. It was not necessarily wrong, since these data hold no final diagnosis.</p><form><input placeholder="Type what your machine wrote" aria-label="Type what your machine wrote" autocomplete="off" spellcheck="false"><output></output></form>` },
 ];
 const capture = location.search.includes('capture');
 
@@ -104,9 +105,14 @@ function travel(s, us) { const i = Math.round(s); draw(s, us); write(CHAPTERS[i]
 // Linger at each scene, then sink into the next.
 const pace = t => { const x = t * (CHAPTERS.length - 1), i = Math.floor(x); return i + ease(x - i, 0.3, 1); };
 
+const VERDICT = ['no mention of infarction or ischaemia', 'older infarct or ischaemia', 'injury or recent infarct', 'names an acute infarct'];
+const judge = input => { const g = grade(input.value); panel.querySelector('output').innerHTML = input.value.trim() ? `<b class="${g === 3 ? 'ruby' : 'gold'}">Grade ${g}</b><span>${VERDICT[g]}</span>` : ''; };
+panel.addEventListener('input', e => judge(e.target)); panel.addEventListener('submit', e => e.preventDefault());
+const typed = u => { const lines = ['Consider acute inferior infarct', 'Nonspecific ST abnormality'], k = u < 0.5 ? 0 : 1, v = (u * 2) % 1, i = panel.querySelector('input'); if (i) { i.value = lines[k].slice(0, Math.round(Math.min(1, v / 0.55) * lines[k].length)); judge(i); } };
+
 window.shot = {
   chapters: CHAPTERS.map(({ id, seconds }) => ({ id, seconds })),
-  clip(id, u) { const i = CHAPTERS.findIndex(c => c.id === id); pointer.x = Math.sin(u * 6.2832) * 0.5; travel(i, CHAPTERS.map(() => u)); },
+  clip(id, u) { const i = CHAPTERS.findIndex(c => c.id === id); pointer.x = Math.sin(u * 6.2832) * 0.5; travel(i, CHAPTERS.map(() => u)); if (id === 'others') typed(u); },
   at(s, u = 0.6) { travel(s, CHAPTERS.map(() => u)); },
   journey(t) { const x = Math.min(1, t * 1.045) * (CHAPTERS.length - 1); travel(pace(Math.min(1, t * 1.045)), CHAPTERS.map((_, i) => Math.min(0.93, Math.max(0, 0.66 + (x - i) * 0.4)))); },
   banner(u) {

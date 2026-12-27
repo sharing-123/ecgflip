@@ -1,0 +1,16 @@
+{
+ "frozen_utc": "2026-12-27T01:04:09+00:00",
+ "sha256": {
+  "PROTOKOL.md": "ec0004d0763299fa67ca14cae66bb35b57af61bd742321971ea463e1ca2782ce",
+  "hasil/model_frozen.json": "f0ccbcf2b58bed7adc4682a57a4c7069c9996d61b65a5ef23ca8942a3d8056f0",
+  "hasil/statement_grades_pilot.csv": "0f8403c0f063df6496a5fd273dd5642ea0fdcba04a57bb5ea0846b560a10de65",
+  "skrip/ecglib.py": "65dbe2b23aa827c59aeee2b3ed3d2669a93730b17255fb8d0121dd69e414eea7",
+  "skrip/s04_wavelist.py": "bedd2706a734d4806454c5fbcc5dba949d10dfbf5b5dfeeaf841f657464aa7f4",
+  "skrip/s05_wavedl.py": "a78eed2d8607fa6f59f0f8464603e5fc57fffa603731d987be66f8fd212b8e22",
+  "skrip/s06_model.py": "7af83826c825f7cfd512f7f635bfe9964098ded05dbb0824828eff42fb9ea1a8",
+  "skrip/s07_st.py": "9edb5bb2378352cf06b217f46187724ad1286fa53b0b91427a62fd31e0a0c4c7",
+  "skrip/s09_locked_data.py": "5d78307a9aafeb74f4b7303715faf7b81bc0e6933fe4888556fccf3e226c28e0",
+  "skrip/s10_confirm.py": "c8e222e170c14f4b10fe0c0f86d3694f668636543bdff26b6b356b6dc4b7e3c3",
+  "skrip/s11_wave_confirm.py": "6512f3e07528286868ce15c3c0bc84c3b4e59b6680a09dd3ac92ff25ee049274"
+ }
+}

@@ -1,12 +1,12 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling", "hatch-fancy-pypi-readme"]
 build-backend = "hatchling.build"
 
 [project]
 name = "ecgflip"
 version = "0.1.0"
 description = "Find ECG machine statements, such as an acute infarct alarm, that vanish on the next recording."
-readme = "README.md"
+dynamic = ["readme"]
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -27,6 +27,19 @@ test = ["pytest"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "README.md", "LICENSE", "CITATION.cff"]
+
+# PyPI does not resolve relative links, so they are made absolute at build time.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(src|srcset)="assets/'
+replacement = '\1="https://raw.githubusercontent.com/sharing-123/ecgflip/main/assets/'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(\]\(|href=")(?!https?:|#|assets/)([^)"]+)'
+replacement = '\1https://github.com/sharing-123/ecgflip/blob/main/\2'
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

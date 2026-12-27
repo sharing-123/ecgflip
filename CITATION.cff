@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use this software or its results, please cite it as below.
+title: "ecgflip: ECG machine statements that vanish on the next recording"
+type: software
+authors:
+  - family-names: Rafi
+    given-names: Muhammad Allam
+    orcid: https://orcid.org/0009-0000-3771-4486
+repository-code: https://github.com/sharing-123/ecgflip
+url: https://sharing-123.github.io/ecgflip/
+license: MIT
+version: 0.1.0
+date-released: 2026-12-27
+keywords: [electrocardiography, reliability, test-retest, myocardial infarction, emergency medicine, open data]
+identifiers:
+  - type: url
+    value: https://osf.io/dhv39
+    description: Registered protocol

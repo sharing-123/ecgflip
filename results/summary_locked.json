@@ -1,0 +1,156 @@
+{
+ "p": {
+  "S1": 2.802249482735627e-13,
+  "S2": 0.00022450425983511658,
+  "S3": 0.025559702866136364
+ },
+ "holm": {
+  "S1": 1.1208997930942508e-12,
+  "S2": 0.0006735127795053497,
+  "S3": 0.05111940573227273
+ },
+ "characteristics": [
+  {
+   "name": "Minutes between the two ECGs",
+   "kept": [
+    3.0,
+    1.0,
+    7.0
+   ],
+   "lost": [
+    3.0,
+    1.0,
+    6.0
+   ]
+  },
+  {
+   "name": "Heart rate, beats/min",
+   "kept": [
+    84.0,
+    69.0,
+    103.0
+   ],
+   "lost": [
+    86.0,
+    67.0,
+    109.0
+   ]
+  },
+  {
+   "name": "QRS duration, ms",
+   "kept": [
+    100.0,
+    90.0,
+    132.0
+   ],
+   "lost": [
+    105.0,
+    91.0,
+    134.0
+   ]
+  },
+  {
+   "name": "QTc, ms",
+   "kept": [
+    417.0,
+    397.0,
+    442.0
+   ],
+   "lost": [
+    420.0,
+    399.0,
+    451.0
+   ]
+  },
+  {
+   "name": "Banner statement naming acute MI",
+   "kept": [
+    174,
+    262
+   ],
+   "lost": [
+    167,
+    274
+   ]
+  },
+  {
+   "name": "Same ECG cart for both recordings",
+   "kept": [
+    241,
+    262
+   ],
+   "lost": [
+    265,
+    274
+   ]
+  },
+  {
+   "name": "No quality remark on either ECG",
+   "kept": [
+    228,
+    262
+   ],
+   "lost": [
+    205,
+    274
+   ]
+  },
+  {
+   "name": "Stable pair (clean, axis, rate and QRS unchanged)",
+   "kept": [
+    155,
+    262
+   ],
+   "lost": [
+    81,
+    274
+   ]
+  },
+  {
+   "name": "Atrial fibrillation or flutter",
+   "kept": [
+    26,
+    262
+   ],
+   "lost": [
+    75,
+    274
+   ]
+  },
+  {
+   "name": "Left bundle branch block",
+   "kept": [
+    10,
+    262
+   ],
+   "lost": [
+    5,
+    274
+   ]
+  },
+  {
+   "name": "Right bundle branch block",
+   "kept": [
+    40,
+    262
+   ],
+   "lost": [
+    49,
+    274
+   ]
+  },
+  {
+   "name": "Left ventricular hypertrophy",
+   "kept": [
+    34,
+    262
+   ],
+   "lost": [
+    42,
+    274
+   ]
+  }
+ ],
+ "first": "2087",
+ "last": "2224"
+}

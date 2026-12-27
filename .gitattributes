@@ -1,0 +1,4 @@
+# These files must keep the exact bytes that were hashed.
+analysis/** -text
+results/model_frozen.json -text
+results/statement_grades_pilot.csv -text
