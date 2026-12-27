@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ecgflip"
+version = "0.1.0"
+description = "Find ECG machine statements, such as an acute infarct alarm, that vanish on the next recording."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Muhammad Allam Rafi" }]
+dependencies = []
+keywords = ["ecg", "electrocardiography", "reliability", "test-retest", "myocardial-infarction", "emergency-medicine"]
+classifiers = ["Development Status :: 4 - Beta", "Intended Audience :: Science/Research", "Intended Audience :: Healthcare Industry", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Medical Science Apps."]
+
+[project.urls]
+Homepage = "https://sharing-123.github.io/ecgflip/"
+Source = "https://github.com/sharing-123/ecgflip"
+
+[project.scripts]
+ecgflip = "ecgflip.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "CITATION.cff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
