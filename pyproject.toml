@@ -33,6 +33,11 @@ include = ["src", "tests", "README.md", "LICENSE", "CITATION.cff"]
 content-type = "text/markdown"
 fragments = [{ path = "README.md" }]
 
+# PyPI shows a Mermaid block as raw text.
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(?s)```mermaid.*?```\n\n'
+replacement = ''
+
 [[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
 pattern = '(src|srcset)="assets/'
 replacement = '\1="https://raw.githubusercontent.com/sharing-123/ecgflip/main/assets/'
