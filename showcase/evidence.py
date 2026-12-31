@@ -25,7 +25,6 @@ out["st"] = json.loads(hist.read_text(encoding="utf-8")) if hist.exists() else N
 (ROOT / "docs/evidence.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
 print("docs/evidence.json", part, out["primary"])
 
-# The page grades sentences with the patterns of the package itself.
 rules = {k: getattr(core, k).pattern for k in ("_ACUTE", "_SUB", "_BENIGN", "_OTHER")}
 (ROOT / "docs/grade.js").write_text(f"""// Written by showcase/evidence.py from src/ecgflip/core.py.
 const R = Object.fromEntries(Object.entries({json.dumps(rules)}).map(([k, v]) => [k, new RegExp(v)]));

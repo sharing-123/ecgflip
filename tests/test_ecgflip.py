@@ -66,7 +66,6 @@ def test_incomplete_block_is_not_a_block():
 
 
 def test_wilson_matches_reference():
-    # Newcombe 1998, Stat Med 17:857, table I: 81/263 and 15/148
     assert wilson(81, 263) == pytest.approx((0.2553, 0.3662), abs=5e-5)
     assert wilson(15, 148) == pytest.approx((0.0624, 0.1605), abs=5e-5)
     assert wilson(0, 20)[0] == 0

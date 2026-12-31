@@ -137,7 +137,7 @@ for i, c in enumerate(nb.cells):
         c.source = "#@title Colours and one chart function\n" + c.source
 os.environ["PYTHONPATH"] = str(ROOT / "src")
 links = {}
-if len(sys.argv) > 1:  # read local copies during this run only, the saved cells keep the public addresses
+if len(sys.argv) > 1:
     folder = Path(sys.argv[1]).resolve().as_posix()
     links = {'base + "ptb-xl/1.0.3/ptbxl_database.csv"': f'"{folder}/ptb-xl_ptbxl_database.csv"', 'base + "ptb-xl-plus/1.0.1/labels/12sl_statements.csv"': f'"{folder}/12sl_statements.csv"'}
     for c in nb.cells:

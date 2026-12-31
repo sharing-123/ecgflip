@@ -22,9 +22,8 @@ _NO_ANALYSIS = re.compile(
     r"|technically unsatisfactory|analysis (?:not|error)|no ecg analysis"
 )
 
-#: Ready-made labels. The key is the name used by ``persistence`` and by ``--label``.
 LABELS: dict[str, str] = {
-    "acute-infarct": "",  # graded, see grade()
+    "acute-infarct": "",
     "atrial-fibrillation": r"atrial fib",
     "lbbb": r"(?<!incomplete )(?:left bundle branch block|\blbbb\b)",
     "rbbb": r"(?<!incomplete )(?:right bundle branch block|\brbbb\b)",
@@ -32,7 +31,7 @@ LABELS: dict[str, str] = {
 }
 
 
-@lru_cache(maxsize=65536)  # machines reuse a few thousand sentences
+@lru_cache(maxsize=65536)
 def grade(statement: str) -> int:
     """3 names an acute infarct, 2 injury or unexplained ST elevation, 1 other ischaemia, 0 none."""
     s = statement.lower().strip()
